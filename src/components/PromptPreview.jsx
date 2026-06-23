@@ -112,7 +112,15 @@ export default function PromptPreview({ promptText, promptChunks, config, lang, 
           </div>
         ) : (
           <div className="preview-empty">
-            {s.promptPlaceholder}
+            <div className="empty-state-card">
+              <div className="empty-state-icon" aria-hidden="true">⚡</div>
+              <h3 className="empty-state-title">{s.emptyStateTitle}</h3>
+              <p className="empty-state-text">{s.emptyStateText}</p>
+              <div className="empty-state-hint">
+                <span className="hint-arrow" aria-hidden="true">←</span>
+                <span>{s.emptyStateHint}</span>
+              </div>
+            </div>
           </div>
         )}
       </div>

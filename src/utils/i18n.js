@@ -9,6 +9,9 @@ export const strings = {
     downloadJson: 'Als .json',
     promptTitle: 'Generierter System-Prompt',
     promptPlaceholder: '// Wählen Sie Ihre Konfiguration aus, um den System-Prompt zu generieren...',
+    emptyStateTitle: 'Konfiguration starten',
+    emptyStateText: 'Bitte wählen Sie zuerst eine Altersgruppe / Klassenstufe aus, um den System-Prompt zu generieren.',
+    emptyStateHint: 'Startpunkt: Altersgruppe festlegen',
     configTitle: 'Konfiguration',
     ageGroupLabel: 'Altersgruppe / Klassenstufe',
     ageGroupOptions: {
@@ -77,6 +80,9 @@ export const strings = {
     downloadJson: 'Download .json',
     promptTitle: 'Generated System Prompt',
     promptPlaceholder: '// Select your configuration to generate the system prompt...',
+    emptyStateTitle: 'Start Configuration',
+    emptyStateText: 'Please select an Age Group / Grade Level first to generate the system prompt.',
+    emptyStateHint: 'Start here: Set the Age Group',
     configTitle: 'Configuration',
     ageGroupLabel: 'Age Group / Grade Level',
     ageGroupOptions: {

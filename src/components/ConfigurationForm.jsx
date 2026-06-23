@@ -33,7 +33,7 @@ export default function ConfigurationForm({ config, onConfigChange, lang, onFiel
       </p>
 
       {/* AGE GROUP */}
-      <div className="field" id="field-age-group" {...bindEvents('ageGroup')}>
+      <div className={`field ${!config.ageGroup ? 'field-highlight-start' : ''}`} id="field-age-group" {...bindEvents('ageGroup')}>
         <div className="field-header">
           <label className="field-label" htmlFor="select-age-group">
             {s.ageGroupLabel}
