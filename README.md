@@ -1,5 +1,7 @@
 # SAIFE Configurator (Safe AI Framework for Education)
 
+**SAIFE** stands for **Safe AI Framework for Education**. The main purpose of all SAIFE tools is to safely unlock the potential of artificial intelligence in schools and classrooms by bridging pedagogical freedom with strict safety guardrails.
+
 **Problem:** Deploying generic AI chatbots in classrooms exposes students to severe risks: cognitive offloading (ghostwriting), age-inappropriate language, and psychological threats like parasocial bonding or unhandled mental health crises. Additionally, standard AI tools typically violate strict data protection laws (GDPR/DSGVO) and child protection regulations (especially in Europe/Germany) by storing and tracking student data.
 
 **Solution:** The [SAIFE Configurator](https://saife-configurator.vercel.app/) generates specialized, curriculum-aligned system prompts that aim to transform standard Large Language Models (LLMs) into safer, Socratic learning companions.

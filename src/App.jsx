@@ -52,7 +52,7 @@ export default function App() {
       <header className="header">
         <div className="header-brand">
           <h1 className="header-title">
-            <span>SAIFE</span> {lang === 'de' ? 'Konfigurator' : 'Configurator'}
+            <span>SAIFE Configurator</span>
           </h1>
           <p className="header-subtitle">
             <span className="subtitle-letter">S</span>afe{' '}

@@ -20,10 +20,16 @@ export default function AboutPage({ lang, onBack }) {
           <strong>Wichtiger Hinweis / Disclaimer:</strong>
           <br/>
           {lang === 'de' 
-            ? 'Dieses Tool wurde bisher nicht systematisch in Schulklassen getestet. KI-Modelle sind probabilistisch und können Instruktionen gelegentlich ignorieren. Die hier generierten Prompts sind keine technische Garantie für Sicherheit, sondern ein pädagogischer Startpunkt. Setzen Sie das Modell nur in DSGVO-konformen Umgebungen (mit AVV) ein.' 
-            : 'This tool has not yet been systematically tested in classrooms. AI models are probabilistic and may occasionally ignore instructions. The prompts generated here are not a technical guarantee of safety, but rather an educational starting point. Only deploy the model in GDPR-compliant environments (with a DPA/AVV).'}
+            ? 'Der SAIFE Konfigurator ist ein rein statisches Hilfsmittel zur Prompt-Erstellung und muss nicht in Schulklassen oder Server-Umgebungen deployed werden. Die mit diesem Konfigurator generierten Prompts wurden bisher nicht systematisch in Schulklassen getestet. KI-Modelle sind probabilistisch und können Instruktionen gelegentlich ignorieren. Die generierten Prompts sind keine technische Garantie für Sicherheit, sondern ein pädagogischer Startpunkt. Setzen Sie die damit betriebenen Modelle nur in DSGVO-konformen Umgebungen (mit AVV) ein.' 
+            : 'The SAIFE Configurator is a static tool for prompt generation and does not need to be deployed in classroom or server environments. The prompts generated here have not yet been systematically tested in classrooms. AI models are probabilistic and may occasionally ignore instructions. The generated prompts are not a technical guarantee of safety, but rather an educational starting point. Only deploy the models running these prompts in GDPR-compliant environments (with a DPA/AVV).'}
         </div>
       </div>
+
+      <p className="about-intro-acronym" style={{ fontStyle: 'italic', marginBottom: '2rem', color: 'var(--text-secondary)', fontSize: '1.05rem', lineHeight: '1.6' }}>
+        {lang === 'de'
+          ? 'SAIFE steht für „Safe AI Framework for Education“. Der Hauptzweck aller SAIFE-Tools ist es, das Potenzial künstlicher Intelligenz in Schulen und Klassenzimmern sicher nutzbar zu machen.'
+          : 'SAIFE stands for "Safe AI Framework for Education". The main purpose of all SAIFE tools is to safely unlock the potential of artificial intelligence in schools and classrooms.'}
+      </p>
 
       <section className="about-section">
         <h2>{s.aboutIntroTitle}</h2>
