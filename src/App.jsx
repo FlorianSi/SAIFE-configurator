@@ -12,6 +12,9 @@ function detectEmergencyRegion() {
     if (tz === 'Europe/Berlin' || tz === 'Europe/Busingen') return 'de';
     if (tz === 'Europe/Vienna') return 'at';
     if (tz === 'Europe/Zurich') return 'ch';
+    if (tz === 'Europe/London' || tz === 'Europe/Belfast') return 'uk';
+    if (tz.startsWith('America/New_York') || tz.startsWith('America/Chicago') || tz.startsWith('America/Denver') || tz.startsWith('America/Los_Angeles') || tz.startsWith('America/Phoenix') || tz.startsWith('America/Anchorage') || tz.startsWith('America/Adak') || tz.startsWith('America/Detroit') || tz.startsWith('America/Indiana') || tz.startsWith('America/Kentucky') || tz.startsWith('America/Boise') || tz.startsWith('Pacific/Honolulu')) return 'us';
+    if (tz.startsWith('Australia/')) return 'au';
   } catch {
     // Fallback if Intl API is unavailable
   }

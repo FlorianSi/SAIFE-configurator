@@ -4,7 +4,7 @@
 
 **Problem:** Deploying generic AI chatbots in classrooms exposes students to severe risks: cognitive offloading (ghostwriting), age-inappropriate language, and psychological threats like parasocial bonding or unhandled mental health crises. Additionally, standard AI tools typically violate strict data protection laws (GDPR/DSGVO) and child protection regulations (especially in Europe/Germany) by storing and tracking student data.
 
-**Solution:** The [SAIFE Configurator](https://saife-configurator.vercel.app/) generates specialized, curriculum-aligned system prompts that aim to transform standard Large Language Models (LLMs) into safer, Socratic learning companions.
+**Solution:** The [SAIFE Configurator](https://saife-configurator.vercel.app/) generates specialized, curriculum-aligned system prompts that aim to transform standard Large Language Models (LLMs) into safety-focused, Socratic learning companions.
 
 **Outcome:** A highly specialized AI tutor prompt. The model is given strong probabilistic guidelines to act as a Socratic guide (refusing ghostwriting), reject emotional bonding, and attempt to halt dialogue during psychological crises to refer students to official helplines. The configurator itself runs entirely locally within the browser with zero data transmission.
 
@@ -36,7 +36,7 @@ Deploying AI systems in European and German educational environments requires ad
 
 ### 2. EU AI Act Alignment
 * **The Concern:** The EU AI Act classifies AI systems used in education and vocational training as **High-Risk AI Systems** due to their potential to influence children's cognitive development.
-* **The SAIFE Approach:** The generated prompts enforce strict role boundaries and bias mitigations, helping schools configure underlying models to *align* with the pedagogical guardrails of high-risk compliance frameworks. Note that a prompt alone does not fulfill technical compliance requirements like logging or human oversight.
+* **The SAIFE Approach:** The generated prompts enforce strict role boundaries and bias mitigations, helping schools configure underlying models to *align* with the pedagogical guardrails of high-risk compliance frameworks. **Note:** A system prompt alone is only a supplementary pedagogical measure and does not fulfill technical compliance requirements (such as risk management, logging, or human oversight). It is not a plug-and-play compliance solution.
 
 ### 3. Psychological Safety & Preventing Parasocial Bonding
 * **The Concern:** Children are susceptible to forming emotional attachments (parasocial bonding) to AI systems that simulate feelings or friendship.
@@ -63,7 +63,7 @@ The configuration of the SAIFE Framework is grounded in an analysis of pedagogic
 * **Zone of Proximal Development:** The AI acts as an adaptive scaffold exactly at the edge of the student's current learning level.
 * **European & German Curricula:** Direct integration of GDPR guidelines, the EU AI Act, and state-specific curricula (e.g., the media competence framework of NRW and KMK standards).
 
-A complete list of all underlying primary sources (papers and legal guidelines) is transparently documented and linked in the [SOURCES.md](SOURCES.md) file within this repository.
+A selected list of references and literature (including scientific papers, policy guidelines, and journalistic reports) is transparently documented and linked in the [SOURCES.md](SOURCES.md) file within this repository.
 
 ---
 
@@ -77,7 +77,7 @@ This transparent approach aims to demonstrate how AI systems can be leveraged to
 
 ## Intention & Support for Teachers
 
-This project was created with the sincere intention of supporting educators. Manually configuring an AI chatbot to be safe, pedagogically effective, and legally compliant is an incredibly complex task, requiring expertise in prompt engineering, child psychology, and GDPR guidelines. By automated generation of verified, curriculum-aligned system prompts, this tool aims to alleviate this technical burden, helping teachers deploy safe AI companions in their classrooms with confidence and ease.
+This project was created with the sincere intention of supporting educators. Manually configuring an AI chatbot to be structurally aligned, pedagogically effective, and compliance-oriented is an incredibly complex task, requiring expertise in prompt engineering, child psychology, and GDPR guidelines. By automated generation of structured, curriculum-aligned system prompts, this tool aims to alleviate this technical burden, helping teachers take the first steps toward deploying safety-focused AI companions in their classrooms with confidence and ease.
 
 
 ---

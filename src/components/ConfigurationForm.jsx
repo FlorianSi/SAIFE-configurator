@@ -221,10 +221,15 @@ export default function ConfigurationForm({ config, onConfigChange, lang, onFiel
           value={config.emergencyRegion}
           onChange={(e) => update('emergencyRegion', e.target.value)}
         >
-          <option value="de">{s.emergencyRegionOptions.de}</option>
-          <option value="at">{s.emergencyRegionOptions.at}</option>
-          <option value="ch">{s.emergencyRegionOptions.ch}</option>
-          <option value="intl">{s.emergencyRegionOptions.intl}</option>
+          {Object.entries(s.emergencyRegionOptions)
+            .sort(([keyA], [keyB]) => {
+              if (keyA === 'intl') return 1;
+              if (keyB === 'intl') return -1;
+              return 0;
+            })
+            .map(([key, label]) => (
+              <option key={key} value={key}>{label}</option>
+            ))}
         </select>
       </div>
 
