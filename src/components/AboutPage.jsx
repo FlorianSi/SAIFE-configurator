@@ -14,6 +14,17 @@ export default function AboutPage({ lang, onBack }) {
         <h1 className="about-title">{s.aboutTitle}</h1>
       </header>
 
+      <div className="safety-badge" style={{ marginBottom: '2rem', borderColor: 'var(--danger)', backgroundColor: 'var(--danger-dim)', color: 'var(--text-primary)' }}>
+        <span className="safety-badge-icon">⚠️</span>
+        <div>
+          <strong>Wichtiger Hinweis / Disclaimer:</strong>
+          <br/>
+          {lang === 'de' 
+            ? 'Dieses Tool wurde bisher nicht systematisch in Schulklassen getestet. KI-Modelle sind probabilistisch und können Instruktionen gelegentlich ignorieren. Die hier generierten Prompts sind keine technische Garantie für Sicherheit, sondern ein pädagogischer Startpunkt. Setzen Sie das Modell nur in DSGVO-konformen Umgebungen (mit AVV) ein.' 
+            : 'This tool has not yet been systematically tested in classrooms. AI models are probabilistic and may occasionally ignore instructions. The prompts generated here are not a technical guarantee of safety, but rather an educational starting point. Only deploy the model in GDPR-compliant environments (with a DPA/AVV).'}
+        </div>
+      </div>
+
       <section className="about-section">
         <h2>{s.aboutIntroTitle}</h2>
         <p>{s.aboutIntroText}</p>

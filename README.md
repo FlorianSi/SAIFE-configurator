@@ -2,9 +2,9 @@
 
 **Problem:** Deploying generic AI chatbots in classrooms exposes students to severe risks: cognitive offloading (ghostwriting), age-inappropriate language, and psychological threats like parasocial bonding or unhandled mental health crises. Additionally, standard AI tools typically violate strict data protection laws (GDPR/DSGVO) and child protection regulations (especially in Europe/Germany) by storing and tracking student data.
 
-**Solution:** The [The SAIFE Configurator](https://saife-configurator.vercel.app/) generates specialized, curriculum-compliant system prompts that transform standard Large Language Models (LLMs) into safe, Socratic learning companions.
+**Solution:** The [SAIFE Configurator](https://saife-configurator.vercel.app/) generates specialized, curriculum-aligned system prompts that aim to transform standard Large Language Models (LLMs) into safer, Socratic learning companions.
 
-**Outcome:** A highly secure, GDPR-compliant AI tutor. The model is deterministically constrained to act as a Socratic guide (refusing ghostwriting), reject emotional bonding, halt dialogue during psychological crises to refer students to official helplines, and run entirely locally within the browser with zero data transmission.
+**Outcome:** A highly specialized AI tutor prompt. The model is given strong probabilistic guidelines to act as a Socratic guide (refusing ghostwriting), reject emotional bonding, and attempt to halt dialogue during psychological crises to refer students to official helplines. The configurator itself runs entirely locally within the browser with zero data transmission.
 
 <img width="900" alt="SAIFE-Screen" src="https://github.com/user-attachments/assets/1b4bb681-12f4-489f-94cc-d731810da8e8" />
 
@@ -14,11 +14,11 @@
 
 The SAIFE Configurator is an open-source web application designed to generate specialized system prompts for AI-supported learning companions (chatbots) in educational contexts. 
 
-The generated guidelines strictly constrain the underlying Large Language Model (LLM) to:
-* **Prevent Ghostwriting:** The AI is instructed to never solve homework completely. Instead, it acts as a Socratic tutor, guiding students to find the answers themselves.
-* **Maintain the Curriculum:** Distractions and off-topic conversations are gracefully intercepted through a deterministic "Gentle Redirecting Protocol".
+The generated guidelines strictly instruct the underlying Large Language Model (LLM) to:
+* **Prevent Ghostwriting:** The AI is instructed to not solve homework completely. Instead, it acts as a Socratic tutor, guiding students to find the answers themselves.
+* **Maintain the Curriculum:** Distractions and off-topic conversations are intercepted through a "Gentle Redirecting Protocol".
 * **Communicate Age-Appropriately:** Sentence structure, vocabulary, and didactic operators are dynamically adjusted to the selected grade level (e.g., plain language for primary schools).
-* **Ensure Data Privacy and Crisis Safety:** The prompts include strict rules regarding the protection of personal data and embedded crisis intervention mechanisms for psychological emergencies (e.g., severe exam stress).
+* **Provide Crisis Fallbacks:** The prompts include embedded crisis intervention guidelines for psychological emergencies (e.g., severe exam stress).
 
 ---
 
@@ -26,23 +26,29 @@ The generated guidelines strictly constrain the underlying Large Language Model 
 
 Deploying AI systems in European and German educational environments requires adhering to strict legal frameworks and addressing psychological safety concerns. The SAIFE Configurator addresses these challenges through both its software architecture and the generated system instructions:
 
-### 1. Data Privacy & GDPR (DSGVO) Compliance
+### 1. Data Privacy & GDPR (DSGVO) Considerations
 * **The Concern:** Under Article 8 of the GDPR, processing children's personal data requires strict parental consent and high security. Standard AI integrations often log student prompts, chat histories, and metadata on remote servers.
-* **The SAIFE Solution:** 
-  * **Zero-Retention Client-Side Architecture:** The configurator is a static Single-Page Application (SPA) that runs entirely in the user's web browser. It does not transmit, store, or log any configuration or prompt data to any external server.
-  * **Strict Data Constraints in Prompts:** The generated system instructions explicitly forbid the AI from requesting, storing, or echoing back any personally identifiable information (PII) such as student names, schools, or contact details.
+* **The SAIFE Approach:** 
+  * **Zero-Retention Client-Side Architecture:** The configurator itself is a static Single-Page Application (SPA) that runs entirely in the user's web browser. It does not transmit, store, or log any configuration or prompt data.
+  * **Important Platform Warning:** A system prompt *cannot* physically prevent a cloud AI provider (like OpenAI or Anthropic) from storing chat data. To ensure GDPR compliance, schools **must** deploy the generated prompt within a closed, GDPR-compliant platform (e.g., via a Data Processing Agreement / AVV, zero-retention enterprise API environments, or local models).
 
-### 2. EU AI Act Compliance
-* **The Concern:** The EU AI Act classifies AI systems used in education and vocational training as **High-Risk AI Systems** due to their potential to influence children's cognitive development and access to education.
-* **The SAIFE Solution:** The generated prompts enforce strict role boundaries, safety auditing rules, and bias mitigations, helping schools configure underlying models to act within the guardrails of high-risk compliance frameworks.
+### 2. EU AI Act Alignment
+* **The Concern:** The EU AI Act classifies AI systems used in education and vocational training as **High-Risk AI Systems** due to their potential to influence children's cognitive development.
+* **The SAIFE Approach:** The generated prompts enforce strict role boundaries and bias mitigations, helping schools configure underlying models to *align* with the pedagogical guardrails of high-risk compliance frameworks. Note that a prompt alone does not fulfill technical compliance requirements like logging or human oversight.
 
 ### 3. Psychological Safety & Preventing Parasocial Bonding
-* **The Concern:** Children are susceptible to forming emotional attachments (parasocial bonding) to AI systems that simulate feelings, empathy, or friendship, which can lead to emotional dependency.
-* **The SAIFE Solution:** The prompts mandate complete transparency about machine identity. The AI must declare it is a software system, cannot use emotional language (e.g., "I am happy to help you" or "We are friends"), and must refuse to simulate human consciousness or emotions.
+* **The Concern:** Children are susceptible to forming emotional attachments (parasocial bonding) to AI systems that simulate feelings or friendship.
+* **The SAIFE Approach:** The prompts mandate complete transparency about machine identity. The AI must declare it is a software system and avoid emotional bonding language.
 
 ### 4. Crisis Intervention & Psychological Emergencies
-* **The Concern:** Students experiencing academic burnout, severe exam stress, or home-related crises might express distress or self-harm thoughts to an AI chatbot. Generic AI bots may offer unsafe, non-professional medical advice or ignore these signals.
-* **The SAIFE Solution:** The generated prompt contains a non-negotiable crisis override. If the bot detects signs of self-harm, depression, or abuse, it immediately halts the educational dialogue and responds with localized emergency contact numbers (such as Germany's "Nummer gegen Kummer" or "Telefonseelsorge") and a clear statement that it cannot provide therapy.
+* **The Concern:** Students experiencing severe stress or distress might express self-harm thoughts to an AI chatbot.
+* **The SAIFE Approach:** The generated prompt contains a strong fallback instruction. If the bot detects signs of self-harm, it is instructed to halt the educational dialogue and refer to regional emergency contacts. **Disclaimer:** LLMs are probabilistic and may miss subtle signals. This is a best-effort filter, not a reliable medical or therapeutic safeguard.
+
+---
+
+## ⚠️ Important Limitations
+* **Probabilistic Nature:** LLMs do not follow instructions deterministically. The same prompt can yield different behaviors depending on the model (e.g., GPT-4 vs. Claude 3.5 Sonnet vs. Llama 3) and the conversation context.
+* **No Classroom Testing Yet:** The generated configurations have currently only been verified via manual chat session testing. Classroom-level testing has not yet been conducted. This tool provides a starting point for educators, not a foolproof safety guarantee.
 
 ---
 
