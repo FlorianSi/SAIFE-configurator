@@ -42,20 +42,28 @@ export default function App() {
 
   // Dynamically set default language level when ageGroup changes and languageLevel hasn't been explicitly touched if possible, 
   // or just set a sensible default when ageGroup is selected for the first time
-  useEffect(() => {
-    if (config.ageGroup && config.languageLevel === DEFAULT_CONFIG.languageLevel && !config._languageTouched) {
-      const defaults = {
-        grundschule: 'leichte',
-        sekI: 'standard',
-        sekII: 'fach',
+  const handleConfigChange = (newConfig) => {
+    if (newConfig.ageGroup !== config.ageGroup) {
+      if (newConfig.languageLevel === DEFAULT_CONFIG.languageLevel && !newConfig._languageTouched) {
+        const defaults = {
+          grundschule: 'leichte',
+          sekI: 'standard',
+          sekII: 'fach',
+        };
+        newConfig = {
+          ...newConfig,
+          languageLevel: defaults[newConfig.ageGroup] || 'standard',
+          _languageTouched: true,
+        };
+      }
+    } else if (newConfig.languageLevel !== config.languageLevel) {
+      newConfig = {
+        ...newConfig,
+        _languageTouched: true,
       };
-      setConfig(prev => ({
-        ...prev,
-        languageLevel: defaults[config.ageGroup] || 'standard',
-        _languageTouched: true
-      }));
     }
-  }, [config.ageGroup, config.languageLevel, config._languageTouched]);
+    setConfig(newConfig);
+  };
 
   const s = strings[lang];
 
@@ -120,7 +128,7 @@ export default function App() {
         <main className="main">
           <ConfigurationForm
             config={config}
-            onConfigChange={setConfig}
+            onConfigChange={handleConfigChange}
             lang={lang}
             onFieldFocus={setActiveField}
             onFieldBlur={() => setActiveField(null)}
