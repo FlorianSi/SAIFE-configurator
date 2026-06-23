@@ -40,16 +40,9 @@ export default function PromptPreview({ promptText, promptChunks, config, lang, 
       await copyToClipboard(promptText);
       setCopyState('copied');
       setTimeout(() => setCopyState('idle'), 2000);
-    } catch {
-      // fallback for older browsers
-      const ta = document.createElement('textarea');
-      ta.value = promptText;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      setCopyState('copied');
-      setTimeout(() => setCopyState('idle'), 2000);
+    } catch (error) {
+      console.error('Copy to clipboard failed:', error);
+      alert(lang === 'de' ? 'Das Kopieren ist fehlgeschlagen. Bitte kopieren Sie den Text manuell.' : 'Copying failed. Please copy the text manually.');
     }
   }
 
@@ -129,7 +122,7 @@ export default function PromptPreview({ promptText, promptChunks, config, lang, 
         <div className="char-count">
           <span>{lang === 'de' ? 'Zeichen' : 'Chars'}: {charCount.toLocaleString()}</span>
           <span style={{ margin: '0 0.8rem', color: 'var(--border)' }}>|</span>
-          <span>Tokens: ~{tokenEstimate.toLocaleString()}</span>
+          <span style={{ color: 'var(--text-secondary)' }}>Tokens: ~{tokenEstimate.toLocaleString()} ±30%</span>
         </div>
       </div>
     </div>

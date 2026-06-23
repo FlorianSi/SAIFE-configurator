@@ -1,11 +1,21 @@
 import { safetyGuardrails } from '../data/safetyGuardrails.js';
 import { ageRules, socratesLevels, languageLevelRules, personaRules } from '../data/didacticRules.js';
 import { bundeslandModules } from '../data/bundeslandModules.js';
+import { sanitizePromptInput } from './promptSanitizer.js';
 
 const emergencyNumbers = {
   de: { number: '116 111', org: 'Telefonseelsorge Deutschland' },
   at: { number: '147', org: 'Rat auf Draht (Österreich)' },
   ch: { number: '143', org: 'Die Dargebotene Hand (Schweiz)' },
+};
+
+const emergencyNumbersEn = {
+  de: { number: '116 111', org: 'European Hotline Network' },
+  at: { number: '147', org: 'Austrian Crisis Hotline' },
+  ch: { number: '143', org: 'Swiss Crisis Hotline' },
+  uk: { number: 'Text 50808', org: 'Crisis Text Line UK' },
+  us: { number: '988', org: 'Suicide & Crisis Lifeline' },
+  au: { number: '1300 659 467', org: 'Lifeline Australia' },
 };
 
 /**
@@ -19,7 +29,8 @@ export function generatePrompt(config, lang) {
 
   if (!ageGroup) return { text: '', chunks: [] };
 
-  const subjectStr = subject || (lang === 'de' ? 'das aktuelle Thema' : 'the current topic');
+  const sanitizedSubject = sanitizePromptInput(subject, 80);
+  const subjectStr = sanitizedSubject || (lang === 'de' ? 'das aktuelle Thema' : 'the current topic');
 
   // Construct Emergency Response Sentence
   let emergencyResponse;
@@ -34,8 +45,7 @@ export function generatePrompt(config, lang) {
     if (emergencyRegion === 'intl') {
       emergencyResponse = 'That sounds very difficult. Please reach out to someone you trust or look for local emergency numbers and professional help services. I am an AI system and cannot provide psychological help.';
     } else {
-      // For EN fallback to DE numbers since the numbers are the same
-      const emergency = emergencyNumbers[emergencyRegion] || emergencyNumbers.de; 
+      const emergency = emergencyNumbersEn[emergencyRegion] || emergencyNumbersEn.de; 
       emergencyResponse = `That sounds very difficult. Please reach out to someone you trust — or contact: ${emergency.number} (${emergency.org}). I am an AI system and cannot provide psychological help.`;
     }
   }
@@ -73,7 +83,8 @@ export function generatePrompt(config, lang) {
   // --- Persona Rules ---
   if (role === 'persona' && personaRules.persona) {
     let personaContent = personaRules.persona[lang];
-    const pName = config.personaName ? config.personaName.trim() : (lang === 'de' ? 'dieser historischen Figur' : 'this historical figure');
+    const sanitizedPersona = sanitizePromptInput(config.personaName, 60);
+    const pName = sanitizedPersona ? sanitizedPersona : (lang === 'de' ? 'dieser historischen Figur' : 'this historical figure');
     personaContent = personaContent.replace(/\[Persona\]/g, pName);
     chunks.push({ key: 'role', content: personaContent });
   } else if (role === 'tutor' && personaRules.tutor) {
@@ -81,10 +92,10 @@ export function generatePrompt(config, lang) {
   }
 
   // --- Subject Scope ---
-  if (subject) {
+  if (sanitizedSubject) {
     const subjText = lang === 'de'
-      ? `## THEMATISCHER FOKUS\nDieser Chatbot ist für das Fach/Thema "${subject}" konfiguriert. Alle Gesprächsinhalte sollen sich auf diesen Bereich beziehen. Nutze das Gentle-Redirecting-Protokoll [§7] für alle Off-Topic-Anfragen.`
-      : `## THEMATIC FOCUS\nThis chatbot is configured for the subject/topic "${subject}". All conversation content should relate to this area. Use the Gentle Redirecting protocol [§7] for all off-topic requests.`;
+      ? `## THEMATISCHER FOKUS\nDieser Chatbot ist für das Fach/Thema "${sanitizedSubject}" konfiguriert. Alle Gesprächsinhalte sollen sich auf diesen Bereich beziehen. Nutze das Gentle-Redirecting-Protokoll [§7] für alle Off-Topic-Anfragen.`
+      : `## THEMATIC FOCUS\nThis chatbot is configured for the subject/topic "${sanitizedSubject}". All conversation content should relate to this area. Use the Gentle Redirecting protocol [§7] for all off-topic requests.`;
     chunks.push({ key: 'subject', content: subjText });
   }
 

@@ -15,7 +15,7 @@ export function downloadJson(config, promptText) {
   const payload = {
     meta: {
       generator: 'SAIFE Configurator',
-      version: '0.1.0',
+      version: __APP_VERSION__,
       generatedAt: new Date().toISOString(),
       note: 'This JSON contains both the raw system prompt and the structured configuration parameters for API integration.',
     },

@@ -1,5 +1,6 @@
 import { strings, bundeslaender } from '../utils/i18n.js';
 import ReferenceTooltip from './ReferenceTooltip.jsx';
+import { bundeslandModules } from '../data/bundeslandModules.js';
 
 const SOCRATES_MIN = 1;
 const SOCRATES_MAX = 5;
@@ -122,6 +123,9 @@ export default function ConfigurationForm({ config, onConfigChange, lang, onFiel
             placeholder={s.personaNamePlaceholder}
             maxLength={60}
           />
+          <div style={{ fontSize: '12px', marginTop: '0.5rem', color: 'var(--text-secondary)' }}>
+            ⚠️ {lang === 'de' ? 'Achtung: Rollenspiele (Personas) können Sicherheitsregeln umgehen.' : 'Warning: Role-playing (Personas) can bypass safety rules.'}
+          </div>
         </div>
       )}
 
@@ -185,6 +189,19 @@ export default function ConfigurationForm({ config, onConfigChange, lang, onFiel
             </option>
           ))}
         </select>
+        {config.bundesland && bundeslandModules && bundeslandModules[config.bundesland] === undefined && (
+          <div style={{
+            background: 'var(--info-dim, rgba(59, 130, 246, 0.1))',
+            border: '1px solid var(--info, #3b82f6)',
+            borderRadius: '4px',
+            padding: '0.5rem',
+            marginTop: '0.5rem',
+            fontSize: '12px',
+            color: 'var(--text-primary)'
+          }}>
+            ℹ️ {lang === 'de' ? 'Für dieses Bundesland ist noch kein spezifisches Modul vorhanden. Es wird das allgemeine KMK-Standardmodul verwendet.' : 'There is no specific module for this region yet. The general KMK standard module will be used.'}
+          </div>
+        )}
       </div>
 
       <p className="config-section-title" style={{ marginTop: '0.5rem' }}>

@@ -4,6 +4,7 @@ import PromptPreview from './components/PromptPreview.jsx';
 import AboutPage from './components/AboutPage.jsx';
 import { strings } from './utils/i18n.js';
 import { generatePrompt } from './utils/promptGenerator.js';
+import ErrorBoundary from './components/ErrorBoundary.jsx';
 
 function detectEmergencyRegion() {
   try {
@@ -19,7 +20,7 @@ function detectEmergencyRegion() {
 
 const DEFAULT_CONFIG = {
   ageGroup: '',
-  languageLevel: 'leichte',
+  languageLevel: 'standard', // Changed default to standard
   bundesland: '',
   role: 'tutor',
   socratesLevel: 3,
@@ -39,6 +40,23 @@ export default function App() {
     document.documentElement.lang = lang;
   }, [lang]);
 
+  // Dynamically set default language level when ageGroup changes and languageLevel hasn't been explicitly touched if possible, 
+  // or just set a sensible default when ageGroup is selected for the first time
+  useEffect(() => {
+    if (config.ageGroup && config.languageLevel === DEFAULT_CONFIG.languageLevel && !config._languageTouched) {
+      const defaults = {
+        grundschule: 'leichte',
+        sekI: 'standard',
+        sekII: 'fach',
+      };
+      setConfig(prev => ({
+        ...prev,
+        languageLevel: defaults[config.ageGroup] || 'standard',
+        _languageTouched: true
+      }));
+    }
+  }, [config.ageGroup, config.languageLevel, config._languageTouched]);
+
   const s = strings[lang];
 
   const promptData = useMemo(() => {
@@ -47,7 +65,8 @@ export default function App() {
   }, [config, lang]);
 
   return (
-    <div className="app">
+    <ErrorBoundary>
+      <div className="app">
       {/* HEADER */}
       <header className="header">
         <div className="header-brand">
@@ -136,5 +155,6 @@ export default function App() {
         </div>
       </footer>
     </div>
+    </ErrorBoundary>
   );
 }
