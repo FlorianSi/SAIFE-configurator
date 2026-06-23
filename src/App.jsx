@@ -33,7 +33,7 @@ const DEFAULT_CONFIG = {
 };
 
 export default function App() {
-  const [lang, setLang] = useState('de');
+  const [lang, setLang] = useState('en');
   const [config, setConfig] = useState(DEFAULT_CONFIG);
   const [activeField, setActiveField] = useState(null);
   const [currentPage, setCurrentPage] = useState('configurator');

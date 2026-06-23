@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { REFERENCES } from '../data/references.js';
 
-export default function ReferenceTooltip({ refKey, lang = 'de', type = 'ref' }) {
+export default function ReferenceTooltip({ refKey, lang = 'en', type = 'ref' }) {
   const [open, setOpen] = useState(false);
   const [position, setPosition] = useState({ top: 0, left: 0, direction: 'below' });
   const wrapperRef = useRef(null);

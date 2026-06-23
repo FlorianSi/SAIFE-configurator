@@ -85,7 +85,7 @@ This project was created with the sincere intention of supporting educators. Man
 ## Technology & Privacy
 
 * **Frontend:** React 19, Vite, Vanilla CSS.
-* **Architecture:** Pure Single-Page Application (SPA). All configurations and prompts are processed 100% locally within the user's browser. There is no backend, no data transmission, and no user tracking, strictly adhering to the highest data protection requirements for educational institutions.
+* **Architecture:** Pure Single-Page Application (SPA). All configurations and prompts are processed 100% locally within the user's browser. There is no backend, no data transmission, and no user tracking. This local architecture avoids gathering any user data, making it a privacy-friendly tool for generating prompts.
 
 ---
 
