@@ -231,16 +231,32 @@ export default function ConfigurationForm({ config, onConfigChange, lang, onFiel
               <option key={key} value={key}>{label}</option>
             ))}
         </select>
+        <div style={{
+          fontSize: '0.8rem',
+          color: 'var(--danger)',
+          background: 'var(--danger-dim)',
+          padding: '0.5rem',
+          borderRadius: '4px',
+          marginTop: '0.25rem',
+          lineHeight: '1.4'
+        }}>
+          ⚠️ {s.crisisDisclaimer}
+        </div>
       </div>
 
       {/* SAFETY BADGE */}
       <div className="safety-badge" role="status" aria-live="polite">
         <span className="safety-badge-icon">ℹ</span>
-        <span>
-          {s.safetyNote}
-          {' '}
-          <ReferenceTooltip refKey="dsgvo" lang={lang} />
-        </span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+          <span>
+            {s.safetyNote}
+            {' '}
+            <ReferenceTooltip refKey="dsgvo" lang={lang} />
+          </span>
+          <span style={{ color: 'var(--accent)', fontWeight: '500' }}>
+            {s.injectionWarning}
+          </span>
+        </div>
       </div>
     </div>
   );
